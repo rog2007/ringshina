@@ -1,0 +1,153 @@
+// обработка шипованность
+  /*mysql_query("update power set t9=3 where ship='шип'");
+  $strres.= "<li>Обновил шипованность ".mysql_affected_rows()." строк;</li>";
+   mysql_query("update power set t9=3 where ship='ш'");
+  $strres.= "<li>Обновил шипованность ".mysql_affected_rows()." строк;</li>";*/
+// обработка сезонность
+  /*mysql_query("update power left join tab10 on TRIM(LCASE(seas))=LCASE(tb10_nm) set t10=tb10_id;");
+  $strres.= "<li>Обновил сезонность ".mysql_affected_rows()." строк;</li>";*/
+  /*if($postid==5)
+  {
+    mysql_query("update total_suppl left join total on total_id=id_tov left join power on id_sup=5
+    and power.id=id_tov_sup set total.tab10_id=t10,total.tab9_id=t9 where power.id is not null");
+    $strres.= "<li>Обновил сезонность и шипованность (".mysql_affected_rows().") строк;</li>";
+  }*/
+
+  // обработка моделей
+  //mysql_query("update power set model1=trim(replace(replace(replace(LOWER(power.model),'.',''),'-',''),' ',''))");
+ // $strres.="<li>Обновил model1 (".mysql_affected_rows().") строк;</li>";
+
+  /*mysql_query("update `power` left join synonims on power.model like concat('% ',snm) or power.model like concat(snm,' %') or power.model like concat('% ',snm,' %') set model=REPLACE(model,synonims.snm,synonims.nm) WHERE synonims.nm is not null and synonims.tp=2 and t4=0");
+  $strres.="<li>Замена синонимов 2- ".mysql_affected_rows()." строк;</li>";
+  mysql_query("update power LEFT JOIN tab4 ON tab4.tb4_nm=power.model set t4=tb4_id WHERE tb4_nm IS NOT NULL and t4=0");
+  $strres.="<li>Обновил модели после замены синонимов 2 < ".mysql_affected_rows()." > строк;</li>";
+  mysql_query("update `power` left join synonims on power.model1 like concat('% ',snm) or power.model1 like concat(snm,' %') or power.model1 like concat('% ',snm,' %') set model1=REPLACE(model1,synonims.snm,synonims.nm) WHERE synonims.nm is not null and synonims.tp=2 and t4=0");
+  $strres.="<li>Замена синонимов 2- ".mysql_affected_rows()." строк;</li>";
+  mysql_query("update power LEFT JOIN tab4 ON tab4.tb4_nm1=power.model1 set t4=tb4_id WHERE tb4_nm IS NOT NULL and t4=0");
+  $strres.= "<li>Обновил модели после замены синонимов 2 < ".mysql_affected_rows()." > строк;</li>";
+  mysql_query("update power left join synonims on power.model1=snm LEFT JOIN tab4 ON tb4_id = t4_id and synonims.tp=1 set model1=tb4_nm1 where tb4_id is not null and t4=0");
+  $strres.= "<li>Замена синонимов 1- ".mysql_affected_rows()." строк;</li>";
+  mysql_query("update power LEFT JOIN tab4 ON tab4.tb4_nm1=power.model1 set t4=tb4_id WHERE tb4_nm IS NOT NULL and t4=0");
+  $strres.= "<li>Обновил модели после замены синонимов 1 < ".mysql_affected_rows()." > строк;</li>";
+  mysql_query("update power LEFT JOIN tab4 ON tab4.tb4_nm1=concat('conti',power.model1) set t4=tb4_id WHERE tb4_nm IS NOT NULL AND brand='Continental' and t4=0");
+  $strres.= "<li>Обновил модели Continental ".mysql_affected_rows()." строк;</li>";
+  mysql_query("update power LEFT JOIN tab4 ON tab4.tb4_nm1=concat('iceguard',power.model1) set t4=tb4_id WHERE tb4_nm IS NOT NULL AND brand='Yokohama' and model like 'ig%' and t4=0");
+  $strres.= "<li>Обновил модели Yokohama ".mysql_affected_rows()." строк;</li>";*/
+// обработка профилей
+  //$strres.=UpdateSp(1);
+
+  //$strres.= "<h2>Работа с необработанными данными</h2>";
+//  $res=mysql_query("select distinct(brand) as brnd from power where t3=0");
+//  if(mysql_num_rows($res)>0)
+//  {
+//    $res1=mysql_query("select tb3_id,tb3_nm from tab3 where tb3_tov_id=1 order by tb3_nm");
+//    $strs="<select><option value=\"0\">новая запись</option>";
+//    while($rs1=mysql_fetch_object($res1))
+//      $strs.="<option value=\"".$rs1->tb3_id."\">".$rs1->tb3_nm."</option>";
+//    $strs.="</select>";
+//    $strres.= "<div class=\"doptbl\"><table class=\"brand\"><tr><td>id</td><td>Бренд</td><td>Синоним</td><td>Обработать</td></tr>";
+//    while($rs=mysql_fetch_object($res))
+//      $strres.= "<tr><td>0</td><td>".$rs->brnd."</td><td>".$strs."</td><td><input type=\"button\" onClick=\"return PostNewItem(this,3)\" value=\"О\"></td></tr>";
+//    $strres.= "</table></div>";
+//  }
+//  $res=mysql_query("select distinct(model) as brnd from power where t4=0");
+//  if(mysql_num_rows($res)>0)
+//  {
+//    $res1=mysql_query("select tb4_id,tb4_nm from tab4 where tb4_tov_id=1 order by tb4_nm");
+//    $strs="<select><option value=\"0\">новая запись</option>";
+//    while($rs1=mysql_fetch_object($res1))
+//      $strs.="<option value=\"".$rs1->tb4_id."\">".$rs1->tb4_nm."</option>";
+//    $strs.="</select>";
+//    $strres.= "<div class=\"doptbl\"><table class=\"brand\"><tr><td>id</td><td>Модель</td><td>Синоним</td><td>Обработать</td></tr>";
+//    while($rs=mysql_fetch_object($res))
+//      $strres.= "<tr><td class=\"id\">0</td><td class=\"syn\">".$rs->brnd."</td><td class=\"name\">".$strs."</td><td class=\"but\"><input type=\"button\" onClick=\"return PostNewItem(this,4)\" value=\"О\"></td></tr>";
+//    $strres.= "</table></div>";
+//  }
+//  $res=mysql_query("select * from power where tid=0");
+//  $strres.= "<table class=\"tovar\"><tr><td>id</td><td>brand</td><td>t3</td><td>model</td><td>t4</td><td>prof</td><td>t5</td><td>diam</td><td>t6</td><td>gruz</td><td>t7</td><td>speed</td><td>t8</td><td>Название</td></tr>";
+//  while($rs=mysql_fetch_object($res))
+//    $strres.= "<tr><td class=\"id\">".$rs->id."</td><td class=\"brand\">".$rs->brand."</td><td class=\"t3\">".$rs->t3."</td><td class=\"model\">".$rs->model."</td>
+//    <td class=\"t4\">".$rs->t4."</td><td class=\"prof\">".$rs->prof."</td><td class=\"t5\">".$rs->t5."</td><td class=\"diam\">".$rs->diam."</td>
+//    <td class=\"t6\">".$rs->t6."</td><td class=\"gruz\">".$rs->gruz."</td><td class=\"t7\">".$rs->t7."</td><td class=\"speed\">".$rs->speed."</td>
+//    <td class=\"t8\">".$rs->t8."</td><td class=\"name\">".$rs->price_name."</td></tr>";
+//  $strres.= "</table>";
+
+  /*
+   обновление дополнительных параметров шин
+   update total left join total_suppl on total_id=id_tov left join power on power.id=id_tov_sup
+set tab9_id=t9,tab10_id=t10,total.xl=power.xl,total.gr=power.gr,total.zr=power.zr,total.dc=power.diam_c,
+total.ms=power.ms,total.ob=power.obod,tab71_id=t71,tab81_id=t81
+where id_sup=1 and power.t1 is not null
+
+
+
+
+   insert into total (tab1_id,tab2_id,tab3_id,tab4_id,tab5_id,tab6_id,tab7_id,tab8_id,tab9_id,
+tab10_id,rof,omolog,xl,gr,zr,dc,ms,ob)
+(select t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,run,om,xl,gr,zr,diam_c,ms,obod
+from power WHERE tid=0 and t3>0 and t4>0 and t5>0 and t6>0)
+
+   INSERT INTO tab4(tb4_nm,tb4_tov_id)(SELECT DISTINCT(model),t1 FROM power LEFT JOIN tab4 ON tb4_nm = model WHERE tb4_nm IS NULL);
+
+   SELECT *
+FROM power
+LEFT JOIN total ON total.tab3_id = power.t3
+AND total.tab4_id = power.t4
+AND total.tab5_id = power.t5
+AND total.tab6_id = power.t6
+AND total.tab7_id = power.t7
+AND total.tab8_id = power.t8
+AND total.rof = power.run
+AND total.omolog = power.om
+WHERE total_id IS NOT NULL
+AND total_id =17995
+
+INSERT INTO total_suppl( id_tov, id_sup, cnt_sup, prs_sup, id_tov_sup )
+SELECT total_id, 4, power.cnt, power.price, power.id
+FROM power
+LEFT JOIN total ON total.tab3_id = power.t3
+AND total.tab4_id = power.t4
+AND total.tab5_id = power.t5
+AND total.tab6_id = power.t6
+AND total.tab7_id = power.t7
+AND total.tab8_id = power.t8
+AND total.rof = power.run
+AND total.omolog = power.om
+WHERE total_id IS NOT NULL
+
+SELECT *
+FROM total
+LEFT JOIN (
+
+SELECT total.tab3_id, total.tab4_id, total.tab5_id, total.tab6_id, total.tab7_id, total.tab8_id, total.rof, total.omolog, count( * ) AS cn
+FROM total
+GROUP BY total.tab3_id, total.tab4_id, total.tab5_id, total.tab6_id, total.tab7_id, total.tab8_id, total.rof, total.omolog
+HAVING count( * ) >1
+) AS tb1 ON total.tab3_id = tb1.tab3_id
+AND total.tab4_id = tb1.tab4_id
+AND total.tab5_id = tb1.tab5_id
+AND total.tab6_id = tb1.tab6_id
+AND total.tab7_id = tb1.tab7_id
+AND total.tab8_id = tb1.tab8_id
+AND total.rof = tb1.rof
+AND total.omolog = tb1.omolog
+WHERE cn IS NOT NULL
+
+delete total from total left join
+(select max(total.total_id) as tid,total.tab3_id,total.tab4_id,total.tab5_id,total.tab6_id,total.tab7_id,total.tab8_id, total.rof,total.omolog from total left join
+(SELECT total.tab3_id,total.tab4_id,total.tab5_id,total.tab6_id,total.tab7_id,total.tab8_id, total.rof,total.omolog,count(*) as cn
+FROM total group by total.tab3_id,total.tab4_id,total.tab5_id,total.tab6_id,total.tab7_id,total.tab8_id, total.rof,total.omolog having count(*)>1) as tb1 on total.tab3_id=tb1.tab3_id and total.tab4_id=tb1.tab4_id and total.tab5_id=tb1.tab5_id and total.tab6_id=tb1.tab6_id and total.tab7_id=tb1.tab7_id and total.tab8_id=tb1.tab8_id and  total.rof=tb1.rof and total.omolog=tb1.omolog
+where cn is not null
+group by total.tab3_id,total.tab4_id,total.tab5_id,total.tab6_id,total.tab7_id,total.tab8_id, total.rof,total.omolog) as tbl2 on tbl2.tid=total.total_id
+where tbl2.tid is not null
+
+
+INSERT INTO imgs( idmodel, idcolor, imgname )
+SELECT tb4_id, tab2_id, concat( lcase( tb3_nm ) , '_', replace( trim( lcase( tb4_nm ) ) , ' ', '_' ) , '_', replace( replace( trim( lcase( tab2.translit ) ) , '(', '' ) , ')', '' ) , '.jpg' )
+FROM tab4
+LEFT JOIN total ON tab4_id = tb4_id
+LEFT JOIN tab3 ON tab3_id = tb3_id
+LEFT JOIN tab2 ON tab2_id = tb2_id
+WHERE tab3_id =113
+GROUP BY tb4_id, tab2_id, tb3_nm, tb4_nm, tab2.translit
+*/

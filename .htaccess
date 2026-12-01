@@ -1,0 +1,19 @@
+ErrorDocument 404 /error.php
+Options -Indexes +FollowSymLinks
+RewriteEngine on
+RewriteBase /
+RewriteCond %{QUERY_STRING} ^.+$
+RewriteCond %{REQUEST_URI} ^/$
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI}/? [R=301,L]
+RewriteCond %{REQUEST_URI} ^/index.html$
+RewriteRule ^(.*)$ https://www.ringshina.ru/? [R=301,L]
+RewriteRule ^param/shini/([0-9\+]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/(.+).html$ /param/shini/?brand=$1&prfw=$2&prfh=$3&diam=$4&seas=$5&ship=$6&tyre_price_from=$7&tyre_price_to=$8&page=$9&paramsmb=1 [L]
+RewriteRule ^param/diski/([0-9\+]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9\+]+)/([0-9]+)/([0-9\+]+)/(.+).html$ /param/diski/?brandd=$1&diamd=$3&widthd=$2&pcd=$4&vil_tmp=$5&stup=$6&disc_price_from=$7&page=$8&paramsmb=1 [L]
+RewriteRule ^param/akb/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9]+)/([0-9\+]+)/(.+).html$ /param/akb/?volume=$1&volumeFrom=$3&volumeTo=$2&volt=$4&rvrt=$5&klem=$6&akb_price_from=$7&page=$8&paramsmb=1 [L]
+RewriteRule ^(.*)\/$ /index.php?$1 [QSA,L]
+RewriteRule ^(.*)\.html$ /index.php?$1
+RewriteCond %{HTTP_HOST} ^ringshina.*
+RewriteRule (.*) https://www.%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTPS} off
+RewriteCond %{ENV:HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301,NE]
